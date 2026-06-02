@@ -180,7 +180,7 @@ app.post('/submit-results', async (req, res) => {
     // Now save the cleaned data to Firebase
     const randomId = "user-" + Date.now().toString() + "-" + Math.floor(Math.random() * 1000000).toString();
     try{
-        await set(ref(database, 'users-new/' + randomId), cleanedData)
+        await set(ref(database, 'users-new-session-1/' + randomId), cleanedData)
             .then(() => {
                 console.log('Data saved successfully.');
             })
