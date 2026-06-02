@@ -49,10 +49,9 @@ app.get('/get-data', (req, res) => {
     async function processCountData() {
         const dbRef = ref(database);
         try {
-            const snapshot = await get(child(dbRef, 'count'));
+            const snapshot = await get(child(dbRef, 'count-session-1'));
             if (snapshot.exists()) {
                 const countData = snapshot.val();
-
                 function lowestValueAndKey(obj) {
                     let [lowestItems] = Object.entries(obj).sort(([ ,v1], [ ,v2]) => v1 - v2);
                     return lowestItems[0];
@@ -61,7 +60,7 @@ app.get('/get-data', (req, res) => {
                 const key = lowestValueAndKey(countData)
 
                 const updates = {};
-                updates[`count/${key}`] = countData[key] + 1
+                updates[`count-session-1/${key}`] = countData[key] + 1
                 await update(dbRef,updates)
 
                 return key
