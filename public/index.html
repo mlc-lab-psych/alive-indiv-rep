@@ -100,14 +100,14 @@
                     }
                     </style>
                     <div style="max-width: 1200px">
-                        <label style="text-align: left !important;">The research study you are about to do is sponsored by Rochester Institute of Technology (RIT). It is part of protocol #02111723. The task you are asked to do involves making simple responses to images, words, and sentences. For example, you may be asked to rate a pair of images on their similarity or to indicate how true you think a given sentence is. You may also be asked to complete a questionnaire about your background and your attitudes and interests. More detailed instructions for this specific task will be provided on the next screen.
+                        <label style="text-align: left !important; font-size: 1rem">The research study you are about to do is sponsored by Rochester Institute of Technology (RIT). It is part of protocol #02111723. The task you are asked to do involves making simple responses to images, words, and sentences. For example, you may be asked to rate a pair of images on their similarity or to indicate how true you think a given sentence is. You may also be asked to complete a questionnaire about your background and your attitudes and interests. More detailed instructions for this specific task will be provided on the next screen.
                         <br><br>This task has no direct benefits. We do not anticipate any psychosocial, social, or legal risks. Participants may become fatigued or frustrated due to the length of the study. The responses you submit as part of this task will be stored on a secure server and accessible only to researchers who have been approved by RIT. Processed data with all identifiers removed could be used for future research studies or distributed to another investigator for future research studies without additional informed consent from the subject or a legally authorized representative.
                         <br><br>You are free to decline to participate, to end participation at any time for any reason, or to refuse to answer any individual question without penalty or loss of earned compensation. We will not retain data from partial responses. If you would like to withdraw your data after participating, you may send an email to lrrgsh@rit.edu or complete this form which will allow you to make a request anonymously.
                         <br><br>If you have any questions or concerns about this task, please contact the principal investigator: Prof. Lilia Rissman at lrrgsh@rit.edu.
                         <br><br>If you are not satisfied with response of the research team, have more questions, or want to talk with someone about your rights as a research participant, you should contact RIT’s Human Subjects Research Office at 585-475-7673, hmfsrs@rit.edu.
                         <br><br>If you agree to participate, please click "I agree" below. If not, please close your browser window now.</label><br><br>
                         <input type="checkbox" id="agree" name="consent" value="Agreed" required>
-                        <label for="agree">I agree</label><br><br>
+                        <label for="agree" style="font-size: 1rem">I agree</label><br><br>
                     </div>
                 `
             }
@@ -124,40 +124,102 @@
 
             const demographics = {
                 type: jsPsychSurveyHtmlForm,
-                preamble: '<h2>Demographic Information</h2>',
+                preamble: '<h2>DEMOGRAPHIC INFORMATION</h2>',
                 html: `
-                        <div class="container">
-                            <label for="age" style="font-weight: bold">Age:</label><br>
-                            <input type="text" id="age" name="age" required><br><br>
+                        <style>
+                          .form-wrap {
+                            display: flex;
+                            justify-content: center;
+                            align-items: flex-start;
+                            padding: 2rem 1rem;
+                          }
+                          .form-card {
+                            border-radius: 12px;
+                            padding: 2rem;
+                            width: 100%;
+                            max-width: 660px;
+                          }
+                          .form-grid {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            gap: 1.5rem 2rem;
+                          }
+                          .form-group {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                            align-items: flex-start
+                          }
+                          .form-group label.group-label {
+                            font-size: 1rem;
+                            font-weight: bold;
+                            text-transform: uppercase;
+                          }
+                          .radio-group, .checkbox-group {
+                            display: flex;
+                            flex-direction: column;
+                            gap: 8px;
+                          }
+                          .radio-group label, .checkbox-group label {
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                            font-size: 1rem;
+                            cursor: pointer;
+                          }
+                          .radio-group input, .checkbox-group input {
+                            width: 15px;
+                            height: 15px;
+                            flex-shrink: 0;
+                            cursor: pointer;
+                          }
+                        </style>
 
-                            <label style="font-weight: bold">Gender:</label><br>
-                            <input type="radio" id="male" name="gender" value="Male" required>
-                            <label for="male">Male</label><br>
-                            <input type="radio" id="female" name="gender" value="Female" required>
-                            <label for="female">Female</label><br>
-                            <input type="radio" id="third" name="gender" value="Third gender" required>
-                            <label for="third">Non-binary/third gender</label><br>
-                            <input type="radio" id="other" name="gender" value="Prefer not to say" required>
-                            <label for="other">Prefer not to say</label><br><br><br>
+                        <div class="form-wrap">
+                          <div class="form-card">
+                            <div class="form-grid">
 
-                            <label style="font-weight: bold">Race/Ethnicity (Select all that apply):</label><br>
-                            <input type="checkbox" id="race_white" name="race_ethnicity" value="White">
-                            <label for="race_white">White</label><br>
-                            <input type="checkbox" id="race_black" name="race_ethnicity" value="Black or African American">
-                            <label for="race_black">Black or African American</label><br>
-                            <input type="checkbox" id="race_asian" name="race_ethnicity" value="Asian">
-                            <label for="race_asian">Asian</label><br>
-                            <input type="checkbox" id="race_native" name="race_ethnicity" value="Native American or Alaska Native">
-                            <label for="race_native">Native American or Alaska Native</label><br>
-                            <input type="checkbox" id="race_hispanic" name="race_ethnicity" value="Hispanic or Latino">
-                            <label for="race_hispanic">Hispanic or Latino</label><br>
-                            <input type="checkbox" id="race_pacific" name="race_ethnicity" value="Native Hawaiian or Other Pacific Islander">
-                            <label for="race_pacific">Native Hawaiian or Other Pacific Islander</label><br>
-                            <input type="checkbox" id="race_other" name="race_ethnicity" value="Other">
-                            <label for="race_other">Other</label><br><br>
+                              <div class="form-group">
+                                <label class="group-label" for="prolific_pid">Prolific PID</label>
+                                <input type="text" id="prolific_pid" name="prolific_pid" value="${worker_id}" required>
+                                <span style="font-size:12px;">This should autofill with your ID</span>
+                              </div>
 
-                            <label style="font-weight: bold" for="nationality">Nationality:</label><br>
-                            <input type="text" id="nationality" name="nationality" required><br><br>
+                              <div class="form-group">
+                                <label class="group-label" for="age">Age</label>
+                                <input type="text" id="age" name="age" required>
+                              </div>
+
+                              <div class="form-group">
+                                <label class="group-label">Gender</label>
+                                <div class="radio-group">
+                                  <label><input type="radio" name="gender" value="Male" required> Male</label>
+                                  <label><input type="radio" name="gender" value="Female"> Female</label>
+                                  <label><input type="radio" name="gender" value="Third gender"> Non-binary/third gender</label>
+                                  <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+                                </div>
+                              </div>
+
+                              <div class="form-group">
+                                <label class="group-label">Race/Ethnicity <span style="font-size:11px;font-weight:400;">(select all that apply)</span></label>
+                                <div class="checkbox-group">
+                                  <label><input type="checkbox" name="race_ethnicity" value="White"> White</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Black or African American"> Black or African American</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Asian"> Asian</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Native American or Alaska Native"> Native American or Alaska Native</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Hispanic or Latino"> Hispanic or Latino</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Native Hawaiian or Other Pacific Islander"> Native Hawaiian or Other Pacific Islander</label>
+                                  <label><input type="checkbox" name="race_ethnicity" value="Other"> Other</label>
+                                </div>
+                              </div>
+
+                              <div class="form-group" style="grid-column: 1 / -1; max-width: 300px;">
+                                <label class="group-label" for="nationality">Nationality</label>
+                                <input type="text" id="nationality" name="nationality" required>
+                              </div>
+
+                            </div>
+                          </div>
                         </div>
                       `,
                 button_label: 'Continue'
@@ -485,8 +547,6 @@
                 });
             });
         }
-
-        // Apply validation to both "Living Environment" and "Childhood Environment" sections
         validatePercentages(".living-environment", "validation-message-living");
         validatePercentages(".childhood-environment", "validation-message-childhood");
     }
